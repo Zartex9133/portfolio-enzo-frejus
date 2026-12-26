@@ -466,6 +466,55 @@
       .infos-grille-style { grid-template-columns: 1fr; }
     }
 
+    /* Style du bloc Compétences Relationnelles (inspiré de la maquette) */
+    .competences-relationnelles-titre {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      font-size: clamp(1.35rem, 2.5vw, 1.65rem);
+      color: var(--texte);
+    }
+
+    .competences-relationnelles-titre svg {
+      width: 28px;
+      height: 28px;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .grille-tags-relationnels {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .tag-relationnel {
+      background: #11212d;
+      border: 1px solid var(--ligne);
+      border-radius: 8px;
+      padding: 14px 16px;
+      text-align: center;
+      color: var(--texte);
+      font-weight: 600;
+      font-size: .95rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .tag-relationnel:hover {
+      border-color: var(--cyan);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 850px) {
+      .grille-tags-relationnels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .grille-tags-relationnels { grid-template-columns: 1fr; }
+    }
+
     /* Style de la page Parcours */
     .parcours-container {
       max-width: 900px;
@@ -890,6 +939,154 @@
 
     .lien-voir-details:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+    /* STYLE DE LA PAGE CALCULATEUR DE RÉSISTANCE */
+    .calculateur-container {
+      max-width: 900px;
+      margin-inline: auto;
+    }
+
+    .resistor-display-box {
+      background: linear-gradient(135deg, var(--surface), #10202d);
+      border: 1px solid var(--ligne);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    /* Simulation visuelle de la résistance à 6 bandes style schéma */
+    .resistor-graphic {
+      position: relative;
+      width: 320px;
+      height: 120px;
+      margin: 0 auto 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .resistor-body-svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .resistance-result-val {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      color: var(--cyan);
+      margin: 0 0 8px;
+      font-family: ui-monospace, monospace;
+    }
+
+    .resistance-details-val {
+      font-size: 1.05rem;
+      color: var(--secondaire);
+      margin: 0;
+    }
+
+    /* Bloc de recherche inverse (Valeur -> Couleurs) */
+    .reverse-calc-box {
+      background: #11212d;
+      border: 1px solid var(--ligne);
+      border-left: 4px solid var(--cyan);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+    }
+
+    .reverse-calc-box h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: var(--texte);
+    }
+
+    .reverse-calc-box p {
+      font-size: .92rem;
+      margin-bottom: 16px;
+    }
+
+    .reverse-inputs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .reverse-inputs-row input {
+      flex: 1 1 180px;
+      padding: 12px 14px;
+      border: 1px solid #39505e;
+      border-radius: 6px;
+      background: #0b1822;
+      color: var(--texte);
+      font: inherit;
+    }
+
+    .reverse-inputs-row select {
+      flex: 0 0 120px;
+      padding: 12px 14px;
+      border: 1px solid #39505e;
+      border-radius: 6px;
+      background: #0b1822;
+      color: var(--texte);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .reverse-inputs-row input:focus,
+    .reverse-inputs-row select:focus {
+      outline: 2px solid var(--cyan);
+    }
+
+    .reverse-feedback {
+      margin: 12px 0 0;
+      font-size: .9rem;
+      color: var(--cyan);
+      min-height: 1.4em;
+    }
+
+    .calculateur-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      background: #11212d;
+      border: 1px solid var(--ligne);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .calc-groupe {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .calc-groupe label {
+      font-size: .9rem;
+      font-weight: 650;
+      color: var(--texte);
+    }
+
+    .calc-groupe select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #39505e;
+      border-radius: 6px;
+      background: #0b1822;
+      color: var(--texte);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .calc-groupe select:focus {
+      outline: 2px solid var(--cyan);
+    }
+
+    @media (max-width: 700px) {
+      .calculateur-form-grid { grid-template-columns: 1fr; }
+    }
+
     /* STYLE DE LA PAGE COMPÉTENCES & LOGICIELS INDIVIDUELS */
     .entete-competences {
       display: flex;
@@ -913,7 +1110,7 @@
 
     .grille-competences-but {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
       margin-bottom: 48px;
     }
@@ -936,6 +1133,10 @@
       border-left: 5px solid #fbbf24;
     }
 
+    .carte-competence-but.manager {
+      border-left: 5px solid var(--cyan);
+    }
+
     .carte-competence-but h2 {
       font-size: 1.6rem;
       font-weight: 800;
@@ -945,6 +1146,7 @@
 
     .carte-competence-but.concevoir h2 { color: #f87171; }
     .carte-competence-but.verifier h2 { color: #fbbf24; }
+    .carte-competence-but.manager h2 { color: var(--cyan); }
 
     .liste-puces-competences {
       list-style: none;
@@ -982,6 +1184,69 @@
       height: 8px;
       border-radius: 50%;
       background-color: #fbbf24;
+    }
+
+    .carte-competence-but.manager .liste-puces-competences li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--cyan);
+    }
+
+    .competences-transversales {
+      margin-top: 48px;
+      padding: clamp(20px, 4vw, 42px);
+      background: linear-gradient(125deg, var(--surface), #10202d);
+      border: 1px solid var(--ligne);
+      border-top: 2px solid var(--cyan);
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    }
+
+    .competences-transversales h2 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 24px;
+      color: var(--texte);
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+    }
+
+    .competences-transversales svg {
+      width: 24px;
+      height: 24px;
+      flex: none;
+      color: var(--cyan);
+    }
+
+    .grille-transversales {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px 16px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .grille-transversales li {
+      display: grid;
+      place-items: center;
+      padding: 12px 4px;
+      color: var(--cyan);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .grille-transversales li:nth-child(4n+1) { color: #93c5fd; }
+    .grille-transversales li:nth-child(4n+2) { color: #a7f3d0; }
+    .grille-transversales li:nth-child(4n) { color: #fcd690; }
+
+    @media (max-width: 700px) {
+      .grille-transversales { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
     /* Grille de chaque logiciel avec son image dédiée (Tailles uniformes et centrées) */
@@ -1050,7 +1315,6 @@
       line-height: 1.5;
     }
 
-    /* Style du menu déroulant "En savoir plus" des logiciels */
     .carte-logiciel-indiv details {
       margin-top: auto;
       width: 100%;
@@ -1078,7 +1342,7 @@
       font-size: .88rem;
     }
 
-    @media (max-width: 850px) {
+    @media (max-width: 950px) {
       .grille-competences-but { grid-template-columns: 1fr; }
       .grille-logiciels-individuels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -1141,6 +1405,7 @@
     }
 
     .contact-liste a,
+    .contact-liste .adresse-texte,
     .contact-accueil {
       color: var(--cyan);
       text-decoration: none;
@@ -1331,6 +1596,14 @@
     <symbol id="icone-eclair" viewBox="0 0 24 24">
       <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
     </symbol>
+    <symbol id="icone-relation" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </g>
+    </symbol>
   </svg>
 
   <header>
@@ -1338,17 +1611,18 @@
       <div class="identite-entete">
         <a class="logo-geii" href="https://www.iut.u-bordeaux.fr/geii/"
            target="_blank" rel="noopener noreferrer">
-          <img src="images/geii.png" alt="Site du département GEII de l’IUT de Bordeaux">
+          <img src="images/geii.png" alt="Site du département GEII de l’IUT de Bordeaux" data-en-alt="Visit the Electrical Engineering and Industrial Computing department at IUT de Bordeaux">
         </a>
         <a class="marque" href="#accueil">Enzo Fréjus</a>
       </div>
 
-      <nav aria-label="Navigation principale">
+      <nav aria-label="Navigation principale" data-en-aria-label="Main navigation">
         <a href="#accueil" aria-current="page" data-en="Home">Accueil</a>
         <a href="#profil" data-en="About me">À propos</a>
         <a href="#parcours" data-en="Education">Parcours</a>
         <a href="#projets" data-en="Projects">Projets</a>
         <a href="#competences" data-en="Skills">Compétences</a>
+        <a href="#calculateur" data-en="Calculator">Calculateur</a>
       </nav>
 
       <div class="actions-entete">
@@ -1387,7 +1661,7 @@
         <div class="monogramme">
           <img src="images/profil.png"
                onerror="this.onerror = null; this.src = 'profil.png';"
-               alt="Portrait d’Enzo Fréjus">
+               alt="Portrait d’Enzo Fréjus" data-en-alt="Portrait of Enzo Fréjus">
         </div>
       </div>
 
@@ -1450,11 +1724,11 @@
           </p>
           <div class="conteneur-map">
             <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr" 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr" data-en-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sen!2sfr!4v1710000000000!5m2!1sen!2sfr" 
               allowfullscreen="" 
               loading="lazy" 
               referrerpolicy="no-referrer-when-downgrade"
-              title="Carte Google Maps précise du département GEII de l'IUT de Bordeaux à Gradignan">
+              title="Carte Google Maps précise du département GEII de l'IUT de Bordeaux à Gradignan" data-en-title="Map of the electrical engineering department at IUT de Bordeaux in Gradignan">
             </iframe>
           </div>
         </article>
@@ -1479,7 +1753,7 @@
             <p data-en="In practical classes, I work with circuit diagrams, Proteus simulations and Arduino boards. When a measurement differs from my prediction, I go back to the circuit and the calculations to understand why.">
               En travaux pratiques, je travaille sur des schémas électriques,
               des simulations avec Proteus et des cartes Arduino. Quand une mesure
-              est différente de celle que j’avais prévue, je reprends le schéma
+              est différente de celle que j’avais prévues, je reprends le schéma
               et mes calculs pour comprendre d’où vient l’écart.
             </p>
           </div>
@@ -1535,11 +1809,25 @@
                 <h3 data-en="General baccalaureate at Lycée Montesquieu, Bordeaux">
                   Baccalauréat général au lycée Montesquieu - Bordeaux
                 </h3>
-                <span class="profil-periode" data-en="Before university">Avant le BUT</span>
+                <span class="profil-periode" data-en="High school">Lycée</span>
               </div>
               <p data-en="Mathematics, physics and chemistry">Mathématiques et physique-chimie</p>
               <p data-en="Oral exam topics: the number π and Newton’s law of cooling.">
                 Grand Oral sur le nombre π et la loi de refroidissement de Newton.
+              </p>
+            </li>
+            <li>
+              <div class="profil-etape-titre">
+                <h3 data-en="Collège Albert Camus, Eysines">
+                  Collège Albert Camus à Eysines
+                </h3>
+                <span class="profil-periode" data-en="Middle school">Collège</span>
+              </div>
+              <p data-en="Member of the robotics club and winner of a robotics competition.">
+                Membre actif du club robotique et lauréat d'un concours de robotique.
+              </p>
+              <p>
+                <a href="https://www.sudouest.fr/gironde/blanquefort/blanquefort-un-concours-de-robotique-remporte-par-le-college-albert-camus-d-eysines-10299179.php" target="_blank" rel="noopener noreferrer" style="color: var(--cyan); text-decoration: underline; text-underline-offset: 3px;" data-en="View press article about our victory">Voir l'article de presse sur notre victoire →</a>
               </p>
             </li>
           </ol>
@@ -1567,6 +1855,24 @@
             </li>
           </ul>
         </article>
+
+        <!-- Nouvelle section Compétences Relationnelles -->
+        <article class="profil-carte">
+          <h2 class="competences-relationnelles-titre">
+            <svg aria-hidden="true"><use href="#icone-relation"></use></svg>
+            <span data-en="Soft Skills">Compétences Relationnelles</span>
+          </h2>
+          <div class="grille-tags-relationnels">
+            <div class="tag-relationnel" data-en="Sociability">Sociabilité</div>
+            <div class="tag-relationnel" data-en="Autonomy">Autonomie</div>
+            <div class="tag-relationnel" data-en="Responsiveness">Réactivité</div>
+            <div class="tag-relationnel" data-en="Time management">Gestion du temps</div>
+            <div class="tag-relationnel" data-en="Leadership">Leadership</div>
+            <div class="tag-relationnel" data-en="Organization">Organisation</div>
+            <div class="tag-relationnel" data-en="Critical thinking">Pensée critique</div>
+            <div class="tag-relationnel" data-en="Teamwork">Travail d'équipe</div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1587,7 +1893,7 @@
           <div class="chronologie-etape">
             <span class="chronologie-date" data-en="Before 2026">Avant 2026</span>
             <h2 data-en="General Baccalaureate">Baccalauréat Général</h2>
-            <p data-en="Obtained at Lycée Montesquieu in Bordeaux with Mathematics and Physics-Chemistry specialties.">
+            <p data-en="I earned my baccalaureate at Lycée Montesquieu in Bordeaux, specialising in mathematics, physics and chemistry.">
               Obtenu au lycée Montesquieu à Bordeaux avec les spécialités Mathématiques et Physique-Chimie.
             </p>
           </div>
@@ -1603,10 +1909,10 @@
             <div class="carte-engagement">
               <div class="carte-engagement-titre">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
-                <span data-en="Regional Football (6 years)">Football en Régional (6 ans)</span>
+                <span data-en="Regional Football (7 years)">Football en Régional (7 ans)</span>
               </div>
-              <p data-en="6 years of competition at the regional level, developing a strong team spirit, communication, and collective cohesion.">
-                Pratique pendant 6 ans au niveau régional, développant un solide esprit d'équipe, une communication de groupe et une vraie cohésion collective face aux objectifs.
+              <p data-en="7 years of practice across youth categories: U9 to U13 at AS Le Haillan and U14 to U15 at ES Eysines, developing team spirit, communication, and collective cohesion. Playing for these major clubs in the Bordeaux area also led me to compete in many renowned tournaments.">
+                7 ans de pratique dans les catégories de U9 à U13 au sein de l'AS Le Haillan et de U14 à U15 à l'ES Eysines, développant un solide esprit d'équipe, une communication de groupe et une vraie cohésion collective. Ces gros clubs de la région bordelaise m'ont également amené à faire de nombreux tournois réputés.
               </p>
             </div>
 
@@ -1627,7 +1933,7 @@
     <!-- 4. PROJETS -->
     <section id="projets" class="page rubrique conteneur" hidden>
       <div class="entete-projets">
-        <h1 data-en="Projects BUT1">Projets BUT1</h1>
+        <h1 data-en="First-year projects">Projets BUT1</h1>
         <span class="badge-statut en-cours" data-en="In progress">En cours</span>
       </div>
 
@@ -1643,22 +1949,21 @@
 
           <div class="carte-projet-corps">
             <h2 data-en="Rafale Sound & Light System">Système sonore & lumineux Rafale</h2>
-            <span class="sous-titre-sae">SAE S1 - Projet de conception électronique</span>
-            <p data-en="Design and implementation of a synchronized sound and light animation system modeled after the Rafale, completed as an electronic design project.">
-              Conception et réalisation d'un système d'animation sonore et lumineuse synchronisée inspiré du design Rafale, réalisé dans le cadre d'un projet de conception électronique.
+            <span class="sous-titre-sae" data-en="First-semester electronics design project (SAE)">SAE S1 - Projet de conception électronique</span>
+            <p data-en="Design, assembly and testing of the board that controls the flashing LEDs on the Rafale glider.">
+              Conception, câblage et vérification de la carte qui fait clignoter les LED du planeur Rafale.
             </p>
 
             <div class="bloc-actions-projet">
               <div class="badges-competences">
-                <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')">Concevoir</button>
-                <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')">Vérifier</button>
+                <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')" data-en="Design">Concevoir</button>
+                <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')" data-en="Verify">Vérifier</button>
               </div>
 
               <ul class="etiquettes">
-                <li>ATtiny45V</li>
                 <li>NE555</li>
-                <li>Supercondensateur</li>
-                <li data-en="Embedded">Programmation</li>
+                <li>LED</li>
+                <li data-en="Oscilloscope">Oscilloscope</li>
               </ul>
             </div>
           </div>
@@ -1679,15 +1984,15 @@
 
           <div class="carte-projet-corps">
             <h2 data-en="Baby Bath Thermometer">Thermomètre de bain pour bébé</h2>
-            <span class="sous-titre-sae">SAE S1 - Projet de conception électronique</span>
+            <span class="sous-titre-sae" data-en="First-semester electronics design project (SAE)">SAE S1 - Projet de conception électronique</span>
             <p data-en="Design and realization of a temperature measurement system for baby baths with an intuitive indicator interface.">
               Conception et réalisation d’un système de mesure de température pour le bain de bébé avec interface d’indication intuitive.
             </p>
 
             <div class="bloc-actions-projet">
               <div class="badges-competences">
-                <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')">Concevoir</button>
-                <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')">Vérifier</button>
+                <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')" data-en="Design">Concevoir</button>
+                <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')" data-en="Verify">Vérifier</button>
               </div>
 
               <ul class="etiquettes">
@@ -1709,93 +2014,102 @@
     <!-- Fenêtre modale globale ("Cliquez pour voir les détails" - Thermomètre) -->
     <div id="modal-global-projet" class="modal-projet-global" hidden>
       <div class="modal-projet-contenu">
-        <button type="button" class="fermer-modal" onclick="fermerModalGlobal()">&times;</button>
+        <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalGlobal()">&times;</button>
         
         <div class="modal-projet-en-tete">
           <span class="modal-projet-icone" aria-hidden="true">
             <svg><use href="#icone-eclair"></use></svg>
           </span>
           <div class="modal-projet-titres">
-            <span class="badge-categorie" style="display: inline-block; margin-bottom: 8px;">Électronique</span>
-            <h2>Thermomètre de bain pour bébé</h2>
-            <span class="modal-projet-soustitre">SAE S1 - Projet de conception électronique (Baby Corporation)</span>
+            <span class="badge-categorie" style="display: inline-block; margin-bottom: 8px;" data-en="Electronics">Électronique</span>
+            <h2 data-en="Baby bath thermometer">Thermomètre de bain pour bébé</h2>
+            <span class="modal-projet-soustitre" data-en="First-semester electronics design project for Baby Corporation (SAE)">SAE S1 - Projet de conception électronique (Baby Corporation)</span>
           </div>
         </div>
 
-        <h3 class="modal-section-titre">Description du projet</h3>
-        <p style="color: var(--secondaire); margin-bottom: 20px;">
+        <h3 class="modal-section-titre" data-en="Project overview">Description du projet</h3>
+        <p style="color: var(--secondaire); margin-bottom: 20px;" data-en="Design of a waterproof, low-power electronic board for a consumer bath thermometer that distinguishes cold, comfortable and hot water.">
           Conception d'une carte électronique étanche basse consommation d'un thermomètre de bain médical grand public, intégrant une détection rigoureuse des seuils d'eau (froide, idéale, chaude).
         </p>
 
         <div class="modal-bloc-texte">
-          <p>
+          <p data-en="We carried out this first-semester project for Baby Corporation. The aim was to design a temperature measurement system to meet the specifications for a consumer healthcare product. We studied the measurement circuit, chose the components and indicator lights, and verified the design through simulation and tests in a temperature chamber.">
             Ce projet a été réalisé dans le cadre de la SAE S1 pour l'entreprise Baby Corporation. L'objectif était de concevoir un système complet de mesure de température conforme aux exigences strictes du cahier des charges médical grand public. Le travail comprenait l'étude de l'étage de mesure, le choix des composants et des voyants IHM, ainsi que la validation par simulation et test en étuve thermique.
           </p>
         </div>
 
         <div class="modal-grille-details">
           <div>
-            <h3 class="modal-section-titre">Compétences mobilisées</h3>
+            <h3 class="modal-section-titre" data-en="Skills applied">Compétences mobilisées</h3>
             <div class="badges-competences">
-              <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')">CONCEVOIR</button>
-              <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')">VÉRIFIER</button>
+              <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')" data-en="DESIGN">CONCEVOIR</button>
+              <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')" data-en="VERIFY">VÉRIFIER</button>
             </div>
           </div>
           <div>
-            <h3 class="modal-section-titre">Technologies utilisées</h3>
+            <h3 class="modal-section-titre" data-en="Technologies used">Technologies utilisées</h3>
             <ul class="etiquettes">
               <li>Proteus</li>
               <li>ISIS</li>
               <li>ARES</li>
-              <li>Électronique analogique</li>
+              <li data-en="Analogue electronics">Électronique analogique</li>
             </ul>
           </div>
         </div>
 
+        <!-- Carte électronique -->
+        <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ligne);">
+          <h3 class="modal-section-titre" data-en="Bath thermometer circuit board">Carte électronique du thermomètre de bain</h3>
+          <p style="color: var(--secondaire); margin-bottom: 16px;" data-en="The board compares the temperature sensor voltage with two reference thresholds. The lights show whether the bath water is too cold, at the right temperature or too hot.">
+            La carte compare la tension fournie par le capteur de température à deux seuils de référence. Les voyants permettent ainsi de voir si l’eau du bain est trop froide, à la bonne température ou trop chaude.
+          </p>
+          <img class="modal-image-illustration" src="images/carteTDB.png" alt="Carte électronique du thermomètre de bain" data-en-alt="Bath thermometer circuit board">
+        </div>
+
         <!-- Routage ARES -->
         <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ligne);">
-          <h3 class="modal-section-titre">Routage du thermomètre de bain avec le logiciel ARES</h3>
-          <p style="color: var(--secondaire); margin-bottom: 16px;">
+          <h3 class="modal-section-titre" data-en="Bath thermometer PCB layout in ARES">Routage du thermomètre de bain avec le logiciel ARES</h3>
+          <p style="color: var(--secondaire); margin-bottom: 16px;" data-en="We used ARES to position the components and route the tracks so that the thermometer board would be compact and reliable.">
             Réalisation du routage de la carte imprimée sur ARES pour optimiser le placement des pistes et garantir la compacité et la fiabilité du circuit imprimé du thermomètre.
           </p>
-          <img class="modal-image-illustration" src="images/routage.png" alt="Routage du thermomètre de bain avec ARES">
+          <img class="modal-image-illustration" src="images/routage.png" alt="Routage du thermomètre de bain avec ARES" data-en-alt="Bath thermometer PCB layout in ARES">
         </div>
 
         <!-- Cahier des Charges & Déroulement du projet du Thermomètre -->
         <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ligne);">
-          <h3 class="modal-section-titre">Cahier des Charges (Baby Corporation)</h3>
-          <p style="color: var(--secondaire); margin-bottom: 16px;">
+          <h3 class="modal-section-titre" data-en="Design requirements (Baby Corporation)">Cahier des Charges (Baby Corporation)</h3>
+          <p style="color: var(--secondaire); margin-bottom: 16px;" data-en="The system must meet the following functional and physical requirements:">
             Le système doit respecter l'ensemble des exigences fonctionnelles et structurelles suivantes :
           </p>
           <ul style="color: var(--secondaire); padding-left: 20px; display: grid; gap: 8px; margin-bottom: 24px; font-size: .95rem;">
-            <li><strong>EXIG_DIMENSIONS :</strong> Circuit imprimé double face de 100 mm x 60 mm à 4 fixations (trous de 4 mm dans les coins à 5 mm des bords).</li>
-            <li><strong>EXIG_AUTONOMIE :</strong> Fonctionnement continu supérieur à 24h sur accumulateur LiPo 2S.</li>
-            <li><strong>EXIG_MARCHE/ARRET :</strong> Interrupteur à 2 positions pour la mise en marche et l'arrêt de l'intégralité du thermomètre.</li>
-            <li><strong>EXIG_MESURE :</strong> Étage de mesure de température fournissant l'information électrique « Température » (intervalle utile de +5°C à +50°C).</li>
-            <li><strong>EXIG_SEUILS :</strong> Analyse thermique avec seuils fixés à +36,0°C (±5 %) pour l'eau froide et +39,0°C (±5 %) pour l'eau chaude.</li>
-            <li><strong>EXIG_COMPARAISONS :</strong> Génération des 3 états par le cœur de traitement : Eau Froide (&lt; Seuil Froid), Eau Tiède (entre les seuils) et Eau Chaude (&gt; Seuil Chaud).</li>
-            <li><strong>EXIG_ALLUMAGES :</strong> Pilotage de 3 voyants distincts (Bleu, Vert, Rouge) selon l'état actif.</li>
-            <li><strong>EXIG_INTENSITES :</strong> Intensité lumineuse de chaque voyant réglée à 50 mcd (±10 %) à tension nominale.</li>
-            <li><strong>EXIG_DELAI :</strong> Temps alloué total de 40h pour l'ensemble du développement (conception, fabrication, vérification et soutenance).</li>
-            <li><strong>EXIG_COUT :</strong> Enveloppe budgétaire stricte inférieure à 20 € TTC pour les composants (accumulateur exclus).</li>
+            <li><strong>EXIG_DIMENSIONS :</strong> <span data-en="A double-sided 100 × 60 mm PCB with four 4 mm mounting holes, one at each corner, 5 mm from the edges.">Circuit imprimé double face de 100 mm x 60 mm à 4 fixations (trous de 4 mm dans les coins à 5 mm des bords).</span></li>
+            <li><strong>EXIG_AUTONOMIE :</strong> <span data-en="More than 24 hours of continuous operation on a 2S LiPo battery.">Fonctionnement continu supérieur à 24h sur accumulateur LiPo 2S.</span></li>
+            <li><strong>EXIG_MARCHE/ARRET :</strong> <span data-en="A two-position switch turns the entire thermometer on or off.">Interrupteur à 2 positions pour la mise en marche et l'arrêt de l'intégralité du thermomètre.</span></li>
+            <li><strong>EXIG_MESURE :</strong> <span data-en="A temperature sensing stage produces an electrical signal over a working range of +5 °C to +50 °C.">Étage de mesure de température fournissant l'information électrique « Température » (intervalle utile de +5°C à +50°C).</span></li>
+            <li><strong>EXIG_SEUILS :</strong> <span data-en="The cold-water threshold is +36.0 °C (±5%) and the hot-water threshold is +39.0 °C (±5%).">Analyse thermique avec seuils fixés à +36,0°C (±5 %) pour l'eau froide et +39,0°C (±5 %) pour l'eau chaude.</span></li>
+            <li><strong>EXIG_COMPARAISONS :</strong> <span data-en="The circuit distinguishes three states: cold (below the lower threshold), warm (between the thresholds) and hot (above the upper threshold).">Génération des 3 états par le cœur de traitement : Eau Froide (&lt; Seuil Froid), Eau Tiède (entre les seuils) et Eau Chaude (&gt; Seuil Chaud).</span></li>
+            <li><strong>EXIG_ALLUMAGES :</strong> <span data-en="Three separate lights (blue, green and red) indicate the current state.">Pilotage de 3 voyants distincts (Bleu, Vert, Rouge) selon l'état actif.</span></li>
+            <li><strong>EXIG_INTENSITES :</strong> <span data-en="Each light must deliver a luminous intensity of 50 mcd (±10%) at the rated voltage.">Intensité lumineuse de chaque voyant réglée à 50 mcd (±10 %) à tension nominale.</span></li>
+            <li><strong>EXIG_DELAI :</strong> <span data-en="A total of 40 hours for design, fabrication, verification and the oral presentation.">Temps alloué total de 40h pour l'ensemble du développement (conception, fabrication, vérification et soutenance).</span></li>
+            <li><strong>EXIG_COUT :</strong> <span data-en="A component budget below €20 including tax, excluding the battery.">Enveloppe budgétaire stricte inférieure à 20 € TTC pour les composants (accumulateur exclus).</span></li>
           </ul>
 
-          <h3 class="modal-section-titre">Déroulement du projet</h3>
+          <h3 class="modal-section-titre" data-en="Project stages">Déroulement du projet</h3>
           <div style="display: grid; gap: 12px; margin-top: 12px;">
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">S1 (Initialisation) :</strong> Répartition des blocs de tâches et planification globale.
+              <strong style="color: var(--texte);" data-en="S1 (Kick-off):">S1 (Initialisation) :</strong> <span data-en="Assign tasks and draw up the project schedule.">Répartition des blocs de tâches et planification globale.</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">S3 (Recherche) :</strong> Choix des composants d'acquisition et amplificateurs.
+              <strong style="color: var(--texte);" data-en="S3 (Research):">S3 (Recherche) :</strong> <span data-en="Choose the sensing components and amplifiers.">Choix des composants d'acquisition et amplificateurs.</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">S14–19 (Conception) :</strong> Simulations de dérives, routage CAO et validation du Dossier de Conception (DDC).
+              <strong style="color: var(--texte);" data-en="S14–19 (Design):">S14–19 (Conception) :</strong> <span data-en="Simulate drift, route the PCB in CAD and validate the design report (DDC).">Simulations de dérives, routage CAO et validation du Dossier de Conception (DDC).</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">S25 (Intégration) :</strong> Usinage mécanique du typon, cambrage et soudure CMS.
+              <strong style="color: var(--texte);" data-en="S25 (Integration):">S25 (Intégration) :</strong> <span data-en="Mill the PCB, form the leads and solder the surface-mount components.">Usinage mécanique du typon, cambrage et soudure CMS.</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">S31–40 (Mesures) :</strong> Campagne d'essais en étuve thermique, rapport DDV et soutenance.
+              <strong style="color: var(--texte);" data-en="S31–40 (Measurements):">S31–40 (Mesures) :</strong> <span data-en="Run tests in a temperature chamber, write the verification report (DDV) and present the results.">Campagne d'essais en étuve thermique, rapport DDV et soutenance.</span>
             </div>
           </div>
         </div>
@@ -1805,80 +2119,99 @@
     <!-- Fenêtre modale pour le Système Sonore & Lumineux Rafale -->
     <div id="modal-rafale-projet" class="modal-projet-global" hidden>
       <div class="modal-projet-contenu">
-        <button type="button" class="fermer-modal" onclick="fermerModalRafale()">&times;</button>
+        <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalRafale()">&times;</button>
         
         <div class="modal-projet-en-tete">
           <span class="modal-projet-icone" style="background: #0369a1; color: #e0f2fe;" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
           </span>
           <div class="modal-projet-titres">
-            <span class="badge-categorie" style="display: inline-block; margin-bottom: 8px;">Électronique</span>
-            <h2>Système sonore & lumineux Rafale</h2>
-            <span class="modal-projet-soustitre">SAE S1 - Projet de conception électronique</span>
+            <span class="badge-categorie" style="display: inline-block; margin-bottom: 8px;" data-en="Electronics">Électronique</span>
+            <h2 data-en="Rafale Sound &amp; Light System">Système sonore & lumineux Rafale</h2>
+            <span class="modal-projet-soustitre" data-en="First-semester electronics design project (SAE)">SAE S1 - Projet de conception électronique</span>
           </div>
         </div>
 
-        <h3 class="modal-section-titre">Description du projet</h3>
-        <p style="color: var(--secondaire); margin-bottom: 20px;">
-          Conception et réalisation d'un système interactif combinant des séquences de LED rythmées et une génération sonore pour simuler l'ambiance et les dynamiques du Rafale.
+        <h3 class="modal-section-titre" data-en="Project overview">Description du projet</h3>
+        <p style="color: var(--secondaire); margin-bottom: 20px;" data-en="Our work focused on the Rafale glider’s lights, from designing the board to checking the LED flash timing.">
+          Notre réalisation porte sur la signalisation lumineuse du planeur Rafale, de la conception de la carte à la vérification du clignotement.
         </p>
 
         <div class="modal-bloc-texte" style="border-left-color: #0369a1;">
-          <p>
-            Ce projet, réalisé dans le cadre de la SAE S1, a été une réalisation pratique majeure en GEII. Il repose sur une architecture en <strong>deux cartes superposées</strong> : une carte son inférieure (gérant l'énergie via un supercondensateur de 5,4V - 1F, la référence de tension LM385BZ-1.2 et le microcontrôleur <strong>ATtiny45V</strong>) et une carte lumière supérieure pilotant les clignotements à l'aide d'un circuit <strong>NE555</strong> en montage astable et de LED de 500 mCd. En tant que technicien rédacteur (aux côtés de Louis Saintourein), j'ai participé à la conception, au câblage, ainsi qu'aux tests métrologiques à l'oscilloscope (validation de la période et du temps actif du signal de clignotement).
+          <p data-en="For our first-semester project, we built the Rafale lighting board. The specification calls for LEDs with a luminous intensity of 500 mcd. As a technical writer working alongside Louis Saintourein, I also helped design and wire the board and used an oscilloscope to check the flash period and on-time.">
+            Dans le cadre de la SAE S1, nous avons réalisé la carte lumière du Rafale. Le cahier des charges fixe pour ses LED une intensité lumineuse de 500 mcd. En tant que technicien rédacteur (aux côtés de Louis Saintourein), j'ai participé à la conception, au câblage, ainsi qu'aux tests métrologiques à l'oscilloscope (validation de la période et du temps actif du signal de clignotement).
           </p>
         </div>
 
         <div class="modal-grille-details">
           <div>
-            <h3 class="modal-section-titre">Compétences mobilisées</h3>
+            <h3 class="modal-section-titre" data-en="Skills applied">Compétences mobilisées</h3>
             <div class="badges-competences">
-              <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')">CONCEVOIR</button>
-              <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')">VÉRIFIER</button>
+              <button type="button" class="badge-competence badge-concevoir" onclick="ouvrirModalComp('concevoir')" data-en="DESIGN">CONCEVOIR</button>
+              <button type="button" class="badge-competence badge-verifier" onclick="ouvrirModalComp('verifier')" data-en="VERIFY">VÉRIFIER</button>
             </div>
           </div>
           <div>
-            <h3 class="modal-section-titre">Technologies utilisées</h3>
+            <h3 class="modal-section-titre" data-en="Technologies used">Technologies utilisées</h3>
             <ul class="etiquettes">
-              <li>ATtiny45V</li>
               <li>NE555</li>
-              <li>Supercondensateur 1F</li>
-              <li>Oscilloscope</li>
+              <li>LED</li>
+              <li data-en="Oscilloscope">Oscilloscope</li>
             </ul>
           </div>
         </div>
 
+        <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ligne);">
+          <h3 class="modal-section-titre" data-en="Rafale PCB layout">Routage de la carte du Rafale</h3>
+          <img class="modal-image-illustration"
+               src="images/routagerafale.png"
+               onerror="this.onerror = null; this.src = 'images/routagerafale.jpg';"
+               alt="Routage du circuit imprimé du Rafale"
+               data-en-alt="Rafale glider PCB layout">
+        </section>
+
+        <section style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ligne);">
+          <h3 class="modal-section-titre" data-en="Rafale LED flasher board">Carte de clignotement des LED du Rafale</h3>
+          <p style="color: var(--secondaire); margin-bottom: 16px;" data-en="The NE555 timer on this board operates in astable mode. Its periodic output makes the glider’s LEDs flash.">
+            Le circuit NE555 de cette carte fonctionne en mode astable. Il génère un signal périodique qui fait clignoter les LED du planeur.
+          </p>
+          <img class="modal-image-illustration"
+               src="images/carteSLR.png"
+               onerror="this.onerror = null; this.src = 'images/carteSLR.jpg';"
+               alt="Carte électronique qui commande le clignotement des LED du Rafale" data-en-alt="Rafale glider LED flasher board">
+        </section>
+
         <!-- Présentation du produit et Cahier des charges -->
         <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--ligne);">
-          <h3 class="modal-section-titre">Contexte & Cahier des Charges (Toy Corporation)</h3>
+          <h3 class="modal-section-titre" data-en="Background and design requirements (Toy Corporation)">Contexte & Cahier des Charges (Toy Corporation)</h3>
           <p style="color: var(--secondaire); margin-bottom: 16px;">
-            Pour répondre aux opérations de découverte de l'aéromodélisme avec le grand public, l'entreprise <strong>Toy Corporation</strong> organise des sessions de lancer de planeurs en forme de Rafale (référence <code>SLRPROD = CARTE_SON + CARTE_lumière</code>). Le système embarqué répond aux exigences techniques rigoureuses suivantes :
+            <span data-en="To introduce the public to model aviation,">Pour répondre aux opérations de découverte de l'aéromodélisme avec le grand public, l'entreprise</span> <strong>Toy Corporation</strong> <span data-en="holds launch sessions using Rafale-shaped gliders. The complete system has the following requirements:">organise des sessions de lancer de planeurs en forme de Rafale. Le cahier des charges du système complet comprend les exigences suivantes :</span>
           </p>
           <ul style="color: var(--secondaire); padding-left: 20px; display: grid; gap: 8px; margin-bottom: 24px; font-size: .95rem;">
-            <li><strong>Encombrement :</strong> Longueur 95 mm (±1 mm), largeur 40 mm (±1 mm), hauteur &lt; 30 mm (hors LEDs montées).</li>
-            <li><strong>Autonomie & Sécurité :</strong> Autonomie minimale de 60 s. Source d'énergie sûre (sans risque d'explosion/enflammement en cas de crash). Fonctionnement garanti de 1,8 V à 5,4 V (nominale 5,0 V).</li>
-            <li><strong>Tension & Bruit :</strong> Étage de mesure de tension (précision ±5 %). Information binaire pseudo-aléatoire (fréquence proportionnelle de 280 Hz à 780 Hz entre 1,8 V et 5,0 V).</li>
-            <li><strong>Charge & Clignotement :</strong> Indicateur « Chargé » actif au-dessus de 4,9 V et inactif sous 2,8 V. Signal rectangulaire si « Chargé » est actif (période 1,9 s et temps actif 0,1 s).</li>
-            <li><strong>Signalisation & Intensité :</strong> 3 voyants (rouge à gauche, vert à droite, jaune au fuselage allumé si « Clignote » est actif). Intensité de 500 mcd (-/+50 %) par voyant actif.</li>
-            <li><strong>Contraintes de délai & coût :</strong> 18 h allouées pour l'ensemble du développement, et un coût des composants du prototype inférieur à 20 € TTC.</li>
+            <li><strong data-en="Dimensions:">Encombrement :</strong> <span data-en="Length 95 mm (±1 mm), width 40 mm (±1 mm) and height under 30 mm, excluding the mounted LEDs.">Longueur 95 mm (±1 mm), largeur 40 mm (±1 mm), hauteur &lt; 30 mm (hors LEDs montées).</span></li>
+            <li><strong data-en="Operating time and safety:">Autonomie & Sécurité :</strong> <span data-en="At least 60 seconds of operation. The power source must be safe in a crash, with no risk of fire or explosion. The operating range is 1.8 to 5.4 V (5.0 V nominal).">Autonomie minimale de 60 s. Source d'énergie sûre (sans risque d'explosion/enflammement en cas de crash). Fonctionnement garanti de 1,8 V à 5,4 V (nominale 5,0 V).</span></li>
+            <li><strong data-en="Voltage and noise:">Tension & Bruit :</strong> <span data-en="A voltage measurement stage with ±5% accuracy. A pseudorandom binary signal varies in frequency from 280 to 780 Hz as the voltage rises from 1.8 to 5.0 V.">Étage de mesure de tension (précision ±5 %). Information binaire pseudo-aléatoire (fréquence proportionnelle de 280 Hz à 780 Hz entre 1,8 V et 5,0 V).</span></li>
+            <li><strong data-en="Charge and flashing:">Charge & Clignotement :</strong> <span data-en="The charge indicator is active above 4.9 V and inactive below 2.8 V. When active, it enables a rectangular signal with a period of 1.9 s and an on-time of 0.1 s.">Indicateur « Chargé » actif au-dessus de 4,9 V et inactif sous 2,8 V. Signal rectangulaire si « Chargé » est actif (période 1,9 s et temps actif 0,1 s).</span></li>
+            <li><strong data-en="Indicators and luminous intensity:">Signalisation & Intensité :</strong> <span data-en="Three lights: red on the left, green on the right and yellow on the fuselage. The yellow light turns on when the flash signal is active. Each active light delivers 500 mcd (±50%).">3 voyants (rouge à gauche, vert à droite, jaune au fuselage allumé si « Clignote » est actif). Intensité de 500 mcd (-/+50 %) par voyant actif.</span></li>
+            <li><strong data-en="Schedule and budget:">Contraintes de délai & coût :</strong> <span data-en="The full development must take no more than 18 hours and the prototype components must cost less than €20 including tax.">18 h allouées pour l'ensemble du développement, et un coût des composants du prototype inférieur à 20 € TTC.</span></li>
           </ul>
 
-          <h3 class="modal-section-titre">Déroulement du projet</h3>
+          <h3 class="modal-section-titre" data-en="Project stages">Déroulement du projet</h3>
           <div style="display: grid; gap: 12px; margin-top: 12px;">
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">1. Analyse et planification :</strong> Lecture du cahier des charges, identification des exigences et répartition des tâches sur les 18 h disponibles.
+              <strong style="color: var(--texte);" data-en="1. Analysis and planning:">1. Analyse et planification :</strong> <span data-en="Read the specification, identify requirements and allocate tasks within the 18 hours available.">Lecture du cahier des charges, identification des exigences et répartition des tâches sur les 18 h disponibles.</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">2. Conception :</strong> Étude des blocs fonctionnels (mesure de tension, génération du bruit et clignotement, buzzer, voyants), choix des composants dans le budget de 20 € et rédaction du Dossier de Conception (DDC).
+              <strong style="color: var(--texte);" data-en="2. Design:">2. Conception :</strong> <span data-en="Study the flashing circuit and indicators, choose components within the €20 budget and write the design report (DDC).">Étude du circuit de clignotement et des voyants, choix des composants dans le budget de 20 € et rédaction du Dossier de Conception (DDC).</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">3. Fabrication :</strong> Réalisation de la carte électronique, soudure des composants et rédaction du Dossier de Fabrication (DDF).
+              <strong style="color: var(--texte);" data-en="3. Fabrication:">3. Fabrication :</strong> <span data-en="Build the board, solder its components and write the fabrication report (DDF).">Réalisation de la carte électronique, soudure des composants et rédaction du Dossier de Fabrication (DDF).</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">4. Vérification :</strong> Essais sur la carte (tension, période du clignotement, encombrement) et correction des dérives de soudure.
+              <strong style="color: var(--texte);" data-en="4. Verification:">4. Vérification :</strong> <span data-en="Test the board voltage, flash period and dimensions, and correct soldering issues.">Essais sur la carte (tension, période du clignotement, encombrement) et correction des dérives de soudure.</span>
             </div>
             <div style="background: #0f1e29; padding: 14px 18px; border-radius: 8px; border-left: 3px solid var(--cyan);">
-              <strong style="color: var(--texte);">5. Présentation :</strong> Démonstration du fonctionnement du système au client.
+              <strong style="color: var(--texte);" data-en="5. Presentation:">5. Présentation :</strong> <span data-en="Demonstrate the system to the client.">Démonstration du fonctionnement du système au client.</span>
             </div>
           </div>
         </div>
@@ -1888,15 +2221,15 @@
     <!-- Modal pour les compétences CONCEVOIR -->
     <div id="modal-concevoir" class="modal-competence" hidden>
       <div class="modal-comp-contenu">
-        <button type="button" class="fermer-modal" onclick="fermerModalComp('concevoir')">&times;</button>
+        <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalComp('concevoir')">&times;</button>
         <h3>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
-          Compétence CONCEVOIR (niveau 1)
+          <span data-en="Design competency (level 1)">Compétence CONCEVOIR (niveau 1)</span>
         </h3>
         <ul>
-          <li><strong>AC11.01 :</strong> Analyse fonctionnelle et choix des architectures matérielles et logicielles pour les systèmes électroniques.</li>
-          <li><strong>AC11.02 :</strong> Réalisation de prototypes, schémas de câblage et validation par maquettage ou simulation.</li>
-          <li><strong>AC11.03 :</strong> Rédaction des documents techniques et dossiers de conception associés aux projets.</li>
+          <li><strong>AC11.01 :</strong> <span data-en="Analyse functions and select hardware and software architectures for electronic systems.">Analyse fonctionnelle et choix des architectures matérielles et logicielles pour les systèmes électroniques.</span></li>
+          <li><strong>AC11.02 :</strong> <span data-en="Build prototypes, draw wiring diagrams and validate designs through breadboarding or simulation.">Réalisation de prototypes, schémas de câblage et validation par maquettage ou simulation.</span></li>
+          <li><strong>AC11.03 :</strong> <span data-en="Write technical documents and design reports for the projects.">Rédaction des documents techniques et dossiers de conception associés aux projets.</span></li>
         </ul>
       </div>
     </div>
@@ -1904,14 +2237,14 @@
     <!-- Modal pour les compétences VÉRIFIER -->
     <div id="modal-verifier" class="modal-competence" hidden>
       <div class="modal-comp-contenu verif-style">
-        <button type="button" class="fermer-modal" onclick="fermerModalComp('verifier')">&times;</button>
+        <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalComp('verifier')">&times;</button>
         <h3>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-          Compétence VÉRIFIER (niveau 1)
+          <span data-en="Verification competency (level 1)">Compétence VÉRIFIER (niveau 1)</span>
         </h3>
         <ul>
-          <li><strong>AC12.01 :</strong> Application de procédures de mesures et de tests métrologiques sur les montages.</li>
-          <li><strong>AC12.02 :</strong> Identification et analyse des écarts entre les résultats expérimentaux et les prévisions théoriques.</li>
+          <li><strong>AC12.01 :</strong> <span data-en="Apply measurement procedures and test electronic circuits.">Application de procédures de mesures et de tests métrologiques sur les montages.</span></li>
+          <li><strong>AC12.02 :</strong> <span data-en="Identify and analyse differences between measured results and theoretical predictions.">Identification et analyse des écarts entre les résultats expérimentaux et les prévisions théoriques.</span></li>
         </ul>
       </div>
     </div>
@@ -1924,25 +2257,34 @@
           <rect x="9" y="9" width="6" height="6" rx="1"/>
           <path d="M9 3v3m6-3v3M9 18v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3"/>
         </svg>
-        <h1 data-en="Competences BUT GEII">Compétences BUT GEII</h1>
+        <h1 data-en="Electrical engineering skills">Compétences BUT GEII</h1>
       </div>
 
       <div class="grille-competences-but">
         <article class="carte-competence-but concevoir">
-          <h2>CONCEVOIR</h2>
+          <h2 data-en="DESIGN">CONCEVOIR</h2>
           <ul class="liste-puces-competences">
-            <li>Produire une analyse fonctionnelle d'un système simple</li>
-            <li>Réaliser un prototype pour des solutions techniques matériel et/ou logiciel</li>
-            <li>Rediger un dossier de fabrication a partir d'un dossier de conception</li>
+            <li data-en="Carry out a functional analysis of a simple system">Produire une analyse fonctionnelle d'un système simple</li>
+            <li data-en="Build a prototype for a hardware or software solution">Réaliser un prototype pour des solutions techniques matériel et/ou logiciel</li>
+            <li data-en="Write a fabrication report based on a design report">Rediger un dossier de fabrication a partir d'un dossier de conception</li>
           </ul>
         </article>
 
         <article class="carte-competence-but verifier">
-          <h2>VERIFIER</h2>
+          <h2 data-en="VERIFY">VERIFIER</h2>
           <ul class="liste-puces-competences">
-            <li>Appliquer une procedure d'essais</li>
-            <li>Identifier un dysfonctionnement</li>
-            <li>Decrire un dysfonctionnement</li>
+            <li data-en="Follow a test procedure">Appliquer une procedure d'essais</li>
+            <li data-en="Identify a fault">Identifier un dysfonctionnement</li>
+            <li data-en="Describe a fault">Decrire un dysfonctionnement</li>
+          </ul>
+        </article>
+
+        <article class="carte-competence-but manager">
+          <h2 data-en="MANAGE">MANAGER</h2>
+          <ul class="liste-puces-competences">
+            <li data-en="Coordinate teamwork and assign tasks">Coordonner le travail d'équipe et répartir les tâches</li>
+            <li data-en="Track project progress and meet deadlines">Suivre l'avancement des projets et respecter les plannings</li>
+            <li data-en="Communicate and collaborate effectively with the team">Communiquer et collaborer efficacement au sein du groupe</li>
           </ul>
         </article>
       </div>
@@ -1957,10 +2299,10 @@
               <img src="images/arduino.png" alt="Arduino" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Arduino</h3>
-            <p>Programmation de microcontrôleurs et gestion d'entrées/sorties.</p>
+            <p data-en="Programming microcontrollers and handling inputs and outputs.">Programmation de microcontrôleurs et gestion d'entrées/sorties.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Informatique</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Computing">Informatique</span></p>
             </details>
           </article>
 
@@ -1969,10 +2311,10 @@
               <img src="images/ares.png" alt="ARES" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>ARES</h3>
-            <p>Routage de circuits imprimés (PCB) et conception de typons.</p>
+            <p data-en="PCB layout, track routing and artwork design.">Routage de circuits imprimés (PCB) et conception de typons.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> SAE / Projets</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="SAE projects">SAE / Projets</span></p>
             </details>
           </article>
 
@@ -1981,10 +2323,10 @@
               <img src="images/isis.png" alt="ISIS" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>ISIS</h3>
-            <p>Saisie de schémas et simulation de circuits électroniques.</p>
+            <p data-en="Schematic capture and electronic circuit simulation.">Saisie de schémas et simulation de circuits électroniques.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> SAE / Projets</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="SAE projects">SAE / Projets</span></p>
             </details>
           </article>
 
@@ -1993,10 +2335,10 @@
               <img src="images/canva.png" alt="Canva" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Canva</h3>
-            <p>Création de supports visuels et de présentations professionnelles.</p>
+            <p data-en="Designing visual materials and professional presentations.">Création de supports visuels et de présentations professionnelles.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Communication</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> Communication</p>
             </details>
           </article>
 
@@ -2005,10 +2347,10 @@
               <img src="images/excel.png" alt="Excel" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Excel</h3>
-            <p>Traitement de données, tableaux de calculs et budgets.</p>
+            <p data-en="Data processing, spreadsheets and budgeting.">Traitement de données, tableaux de calculs et budgets.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Bureautique</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Office applications">Bureautique</span></p>
             </details>
           </article>
 
@@ -2017,10 +2359,10 @@
               <img src="images/googledocs.png" alt="Google Docs" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Google Docs</h3>
-            <p>Rédaction collaborative de rapports techniques et comptes-rendus.</p>
+            <p data-en="Writing technical reports and lab reports collaboratively.">Rédaction collaborative de rapports techniques et comptes-rendus.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Bureautique</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Office applications">Bureautique</span></p>
             </details>
           </article>
 
@@ -2029,10 +2371,10 @@
               <img src="images/googledrive.png" alt="Google Drive" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Google Drive</h3>
-            <p>Stockage cloud et partage sécurisé d'équipe.</p>
+            <p data-en="Cloud storage and secure file sharing within a team.">Stockage cloud et partage sécurisé d'équipe.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Bureautique</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Office applications">Bureautique</span></p>
             </details>
           </article>
 
@@ -2041,10 +2383,10 @@
               <img src="images/maple.png" alt="Maple" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Maple</h3>
-            <p>Calculs scientifiques et mathématiques appliqués.</p>
+            <p data-en="Scientific calculations and applied mathematics.">Calculs scientifiques et mathématiques appliqués.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> OML</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> OML</p>
             </details>
           </article>
 
@@ -2053,10 +2395,10 @@
               <img src="images/proteus.png" alt="Proteus" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Proteus</h3>
-            <p>Suite complète de simulation et conception de systèmes.</p>
+            <p data-en="An integrated suite for system simulation and design.">Suite complète de simulation et conception de systèmes.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Électronique</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Electronics">Électronique</span></p>
             </details>
           </article>
 
@@ -2065,10 +2407,10 @@
               <img src="images/tiav20.png" alt="TIA Portal V20" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>TIA Portal V20</h3>
-            <p>Programmation d'automates programmables industriels (API).</p>
+            <p data-en="Programming industrial programmable logic controllers (PLCs).">Programmation d'automates programmables industriels (API).</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Automatismes</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Automation">Automatismes</span></p>
             </details>
           </article>
 
@@ -2077,10 +2419,10 @@
               <img src="images/winrelais.png" alt="WinRelais" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>WinRelais</h3>
-            <p>Conception de schémas électriques unifilaires et multifilaires.</p>
+            <p data-en="Drawing single-line and multi-line electrical diagrams.">Conception de schémas électriques unifilaires et multifilaires.</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Énergie</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Energy">Énergie</span></p>
             </details>
           </article>
 
@@ -2089,18 +2431,187 @@
               <img src="images/word.png" alt="Word" onerror="this.onerror=null; this.src='images/geii.png';">
             </div>
             <h3>Word</h3>
-            <p>Mise en page avancée de dossiers de conception (DDC/DDF).</p>
+            <p data-en="Formatting technical design and fabrication reports (DDC/DDF).">Mise en page avancée de dossiers de conception (DDC/DDF).</p>
             <details>
-              <summary>En savoir plus</summary>
-              <p class="logiciel-matiere"><strong>Matière :</strong> Bureautique</p>
+              <summary data-en="Learn more">En savoir plus</summary>
+              <p class="logiciel-matiere"><strong data-en="Subject:">Matière :</strong> <span data-en="Office applications">Bureautique</span></p>
             </details>
           </article>
 
         </div>
       </div>
+
+      <section class="competences-transversales" aria-labelledby="titre-transversales">
+        <h2 id="titre-transversales">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/>
+          </svg>
+          <span data-en="Transferable skills">Compétences transversales</span>
+        </h2>
+        <ul class="grille-transversales">
+          <li data-en="Interpersonal skills">Sociabilité</li>
+          <li data-en="Independence">Autonomie</li>
+          <li data-en="Responsiveness">Réactivité</li>
+          <li data-en="Time management">Gestion du temps</li>
+          <li data-en="Leadership">Leadership</li>
+          <li data-en="Organisation">Organisation</li>
+          <li data-en="Critical thinking">Pensée critique</li>
+          <li data-en="Teamwork">Travail d’équipe</li>
+        </ul>
+      </section>
     </section>
 
-    <!-- 6. ME CONTACTER -->
+    <!-- 6. CALCULATEUR DE RÉSISTANCE (6 bandes bidirectionnel) -->
+    <section id="calculateur" class="page rubrique conteneur" hidden>
+      <div class="calculateur-container">
+        <h1 data-en="Resistor Calculator">Calculateur de résistance</h1>
+        <p data-en="Simulate and calculate automatically the resistance value from its color bands, or enter a desired value in Ohms to find the corresponding bands.">
+          Simule et calcule automatiquement la valeur d'une résistance à partir de ses anneaux, ou entre directement une valeur souhaitée en Ohms pour trouver les couleurs correspondantes.
+        </p>
+
+        <div class="resistor-display-box">
+          <!-- Simulation visuelle SVG de la résistance -->
+          <div class="resistor-graphic">
+            <svg class="resistor-body-svg" viewBox="0 0 400 160" xmlns="http://www.w3.org/2000/svg">
+              <!-- Pattes de la résistance -->
+              <line x1="20" y1="80" x2="100" y2="80" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+              <line x1="300" y1="80" x2="380" y2="80" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
+              
+              <!-- Corps de la résistance (beige typique) -->
+              <path d="M100 50 C100 35, 120 35, 130 35 L270 35 C280 35, 300 35, 300 50 L300 110 C300 125, 280 125, 270 125 L130 125 C120 125, 100 125, 100 110 Z" fill="#e2c08d" stroke="#b49363" stroke-width="3"/>
+              
+              <!-- Reflets brillants sur le corps -->
+              <path d="M130 43 L270 43" stroke="#fef0d9" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+
+              <!-- Les 6 Bandes de couleur -->
+              <rect id="bande1-svg" x="135" y="36" width="10" height="88" fill="#d97706" rx="2"/>
+              <rect id="bande2-svg" x="160" y="36" width="10" height="88" fill="#16a34a" rx="2"/>
+              <rect id="bande3-svg" x="185" y="36" width="10" height="88" fill="#ffffff" rx="2"/>
+              <rect id="bande4-svg" x="210" y="36" width="10" height="88" fill="#2563eb" rx="2"/>
+              <rect id="bande5-svg" x="245" y="36" width="10" height="88" fill="#d97706" rx="2"/>
+              <rect id="bande6-svg" x="270" y="36" width="10" height="88" fill="#0f172a" rx="2"/>
+            </svg>
+          </div>
+
+          <div id="resistance-valeur" class="resistance-result-val">359 MΩ</div>
+          <p id="resistance-details" class="resistance-details-val">Tolérance : ±5% | TCR : 100 ppm/K</p>
+        </div>
+
+        <!-- Recherche inverse : Valeur -> Couleurs -->
+        <div class="reverse-calc-box">
+          <h2 data-en="Value to Color Code">Trouver les couleurs à partir d'une valeur</h2>
+          <p data-en="Enter the resistance value you want to automatically update the color bands above.">
+            Indique la résistance souhaitée (ex. 4,7 kΩ ou 359 MΩ) pour afficher automatiquement ses anneaux.
+          </p>
+          <div class="reverse-inputs-row">
+            <input type="number" aria-label="Valeur de résistance" data-en-aria-label="Resistance value" id="input-valeur-cible" step="any" min="0.01" placeholder="Ex: 4.7 ou 359" data-en-placeholder="e.g. 4.7 or 359" oninput="calculerDepuisValeur()">
+            <select aria-label="Unité de résistance" data-en-aria-label="Resistance unit" id="select-unite-cible" onchange="calculerDepuisValeur()">
+              <option value="1">Ω</option>
+              <option value="1000" selected>kΩ</option>
+              <option value="1000000">MΩ</option>
+              <option value="1000000000">GΩ</option>
+            </select>
+          </div>
+          <p id="reverse-feedback" class="reverse-feedback"></p>
+        </div>
+
+        <div class="calculateur-form-grid">
+          <div class="calc-groupe">
+            <label for="select-b1" data-en="First digit">1er chiffre</label>
+            <select id="select-b1" onchange="calculerResistance()">
+              <option value="0" data-color="#0f172a" data-en="Black (0)">Noir (0)</option>
+              <option value="1" data-color="#92400e" data-en="Brown (1)">Marron (1)</option>
+              <option value="2" data-color="#dc2626" data-en="Red (2)">Rouge (2)</option>
+              <option value="3" data-color="#d97706" selected data-en="Orange (3)">Orange (3)</option>
+              <option value="4" data-color="#ca8a04" data-en="Yellow (4)">Jaune (4)</option>
+              <option value="5" data-color="#16a34a" data-en="Green (5)">Vert (5)</option>
+              <option value="6" data-color="#2563eb" data-en="Blue (6)">Bleu (6)</option>
+              <option value="7" data-color="#9333ea" data-en="Violet (7)">Violet (7)</option>
+              <option value="8" data-color="#64748b" data-en="Grey (8)">Gris (8)</option>
+              <option value="9" data-color="#ffffff" data-en="White (9)">Blanc (9)</option>
+            </select>
+          </div>
+
+          <div class="calc-groupe">
+            <label for="select-b2" data-en="Second digit">2e chiffre</label>
+            <select id="select-b2" onchange="calculerResistance()">
+              <option value="0" data-color="#0f172a" data-en="Black (0)">Noir (0)</option>
+              <option value="1" data-color="#92400e" data-en="Brown (1)">Marron (1)</option>
+              <option value="2" data-color="#dc2626" data-en="Red (2)">Rouge (2)</option>
+              <option value="3" data-color="#d97706" data-en="Orange (3)">Orange (3)</option>
+              <option value="4" data-color="#ca8a04" data-en="Yellow (4)">Jaune (4)</option>
+              <option value="5" data-color="#16a34a" selected data-en="Green (5)">Vert (5)</option>
+              <option value="6" data-color="#2563eb" data-en="Blue (6)">Bleu (6)</option>
+              <option value="7" data-color="#9333ea" data-en="Violet (7)">Violet (7)</option>
+              <option value="8" data-color="#64748b" data-en="Grey (8)">Gris (8)</option>
+              <option value="9" data-color="#ffffff" data-en="White (9)">Blanc (9)</option>
+            </select>
+          </div>
+
+          <div class="calc-groupe">
+            <label for="select-b3" data-en="Third digit">3e chiffre</label>
+            <select id="select-b3" onchange="calculerResistance()">
+              <option value="0" data-color="#0f172a" data-en="Black (0)">Noir (0)</option>
+              <option value="1" data-color="#92400e" data-en="Brown (1)">Marron (1)</option>
+              <option value="2" data-color="#dc2626" data-en="Red (2)">Rouge (2)</option>
+              <option value="3" data-color="#d97706" data-en="Orange (3)">Orange (3)</option>
+              <option value="4" data-color="#ca8a04" data-en="Yellow (4)">Jaune (4)</option>
+              <option value="5" data-color="#16a34a" data-en="Green (5)">Vert (5)</option>
+              <option value="6" data-color="#2563eb" data-en="Blue (6)">Bleu (6)</option>
+              <option value="7" data-color="#9333ea" data-en="Violet (7)">Violet (7)</option>
+              <option value="8" data-color="#64748b" data-en="Grey (8)">Gris (8)</option>
+              <option value="9" data-color="#ffffff" selected data-en="White (9)">Blanc (9)</option>
+            </select>
+          </div>
+
+          <div class="calc-groupe">
+            <label for="select-b4" data-en="Multiplier">Multiplicateur</label>
+            <select id="select-b4" onchange="calculerResistance()">
+              <option value="1" data-color="#0f172a" data-en="Black (x1)">Noir (x1)</option>
+              <option value="10" data-color="#92400e" data-en="Brown (x10)">Marron (x10)</option>
+              <option value="100" data-color="#dc2626" data-en="Red (x100)">Rouge (x100)</option>
+              <option value="1000" data-color="#d97706" data-en="Orange (1k)">Orange (1k)</option>
+              <option value="10000" data-color="#ca8a04" data-en="Yellow (10k)">Jaune (10k)</option>
+              <option value="100000" data-color="#16a34a" data-en="Green (100k)">Vert (100k)</option>
+              <option value="1000000" data-color="#2563eb" selected data-en="Blue (1M)">Bleu (1M)</option>
+              <option value="10000000" data-color="#9333ea" data-en="Violet (10M)">Violet (10M)</option>
+              <option value="100000000" data-color="#64748b" data-en="Grey (100M)">Gris (100M)</option>
+              <option value="1000000000" data-color="#ffffff" data-en="White (1G)">Blanc (1G)</option>
+              <option value="0.1" data-color="#d97706" data-en="Gold (0.1)">Or (0.1)</option>
+              <option value="0.01" data-color="#cbd5e1" data-en="Silver (0.01)">Argent (0.01)</option>
+            </select>
+          </div>
+
+          <div class="calc-groupe">
+            <label for="select-b5" data-en="Tolerance">Tolérance</label>
+            <select id="select-b5" onchange="calculerResistance()">
+              <option value="1" data-color="#92400e" data-en="Brown (±1%)">Marron (±1%)</option>
+              <option value="2" data-color="#dc2626" data-en="Red (±2%)">Rouge (±2%)</option>
+              <option value="0.5" data-color="#16a34a" data-en="Green (±0.5%)">Vert (±0.5%)</option>
+              <option value="0.25" data-color="#2563eb" data-en="Blue (±0.25%)">Bleu (±0.25%)</option>
+              <option value="0.1" data-color="#9333ea" data-en="Violet (±0.1%)">Violet (±0.1%)</option>
+              <option value="0.05" data-color="#64748b" data-en="Grey (±0.05%)">Gris (±0.05%)</option>
+              <option value="5" data-color="#d97706" selected data-en="Gold (±5%)">Or (±5%)</option>
+              <option value="10" data-color="#cbd5e1" data-en="Silver (±10%)">Argent (±10%)</option>
+            </select>
+          </div>
+
+          <div class="calc-groupe">
+            <label for="select-b6">TCR (ppm/K)</label>
+            <select id="select-b6" onchange="calculerResistance()">
+              <option value="100" data-color="#0f172a" selected data-en="Black (100 ppm)">Noir (100 ppm)</option>
+              <option value="50" data-color="#92400e" data-en="Brown (50 ppm)">Marron (50 ppm)</option>
+              <option value="15" data-color="#dc2626" data-en="Red (15 ppm)">Rouge (15 ppm)</option>
+              <option value="25" data-color="#d97706" data-en="Orange (25 ppm)">Orange (25 ppm)</option>
+              <option value="10" data-color="#2563eb" data-en="Blue (10 ppm)">Bleu (10 ppm)</option>
+              <option value="5" data-color="#9333ea" data-en="Violet (5 ppm)">Violet (5 ppm)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ME CONTACTER -->
     <section id="contact" class="page contact-page" hidden>
       <div class="conteneur">
         <h1 data-en="Contact me">Me contacter</h1>
@@ -2128,7 +2639,7 @@
                   <svg class="contact-icone" aria-hidden="true"><use href="#icone-lieu"></use></svg>
                   <div>
                     <strong data-en="Address">Adresse</strong>
-                    <span>68 Avenue du Haillan<br>33320 Eysines<br>France</span>
+                    <span class="adresse-texte">68 Avenue du Haillan<br>33320 Eysines<br>France</span>
                   </div>
                 </li>
                 <li>
@@ -2175,7 +2686,7 @@
               <label for="contact-email">
                 <span data-en="Email *">E-mail *</span>
                 <input id="contact-email" name="email" type="email"
-                       autocomplete="email" placeholder="nom@exemple.fr" required>
+                       autocomplete="email" placeholder="nom@exemple.fr" data-en-placeholder="name@example.com" required>
               </label>
 
               <label for="contact-sujet">
@@ -2203,7 +2714,7 @@
                 pour te permettre de relire et d’envoyer ton message.
               </small>
               <p id="contact-retour" role="status" hidden
-                 data-en="Tu peux me contacter via le lien LinkedIn de cette page.">
+                 data-en="You can contact me using the LinkedIn link on this page.">
                 Tu peux me contacter via le lien LinkedIn de cette page.
               </p>
             </form>
@@ -2305,6 +2816,125 @@
       }
     });
 
+    /* Calculateur de résistance interactif (6 bandes bidirectionnel) */
+    function formaterResistance(ohms) {
+      if (ohms >= 1000000000) {
+        return Number((ohms / 1000000000).toPrecision(4)) + " GΩ";
+      } else if (ohms >= 1000000) {
+        return Number((ohms / 1000000).toPrecision(4)) + " MΩ";
+      } else if (ohms >= 1000) {
+        return Number((ohms / 1000).toPrecision(4)) + " kΩ";
+      } else {
+        return Number(ohms.toPrecision(4)) + " Ω";
+      }
+    }
+
+    function selonLangue(fr, en) {
+      return document.documentElement.lang === "en" ? en : fr;
+    }
+
+    function afficherTolerance(tolerance, tcr) {
+      document.getElementById('resistance-details').textContent = selonLangue(
+        `Tolérance : ±${tolerance}% | TCR : ${tcr} ppm/K`,
+        `Tolerance: ±${tolerance}% | TCR: ${tcr} ppm/K`
+      );
+    }
+
+    function calculerResistance(depuisInverse = false) {
+      const b1 = document.getElementById('select-b1');
+      const b2 = document.getElementById('select-b2');
+      const b3 = document.getElementById('select-b3');
+      const b4 = document.getElementById('select-b4');
+      const b5 = document.getElementById('select-b5');
+      const b6 = document.getElementById('select-b6');
+
+      const color1 = b1.options[b1.selectedIndex].getAttribute('data-color');
+      const color2 = b2.options[b2.selectedIndex].getAttribute('data-color');
+      const color3 = b3.options[b3.selectedIndex].getAttribute('data-color');
+      const color4 = b4.options[b4.selectedIndex].getAttribute('data-color');
+      const color5 = b5.options[b5.selectedIndex].getAttribute('data-color');
+      const color6 = b6.options[b6.selectedIndex].getAttribute('data-color');
+
+      document.getElementById('bande1-svg').setAttribute('fill', color1);
+      document.getElementById('bande2-svg').setAttribute('fill', color2);
+      document.getElementById('bande3-svg').setAttribute('fill', color3);
+      document.getElementById('bande4-svg').setAttribute('fill', color4);
+      document.getElementById('bande5-svg').setAttribute('fill', color5);
+      document.getElementById('bande6-svg').setAttribute('fill', color6);
+
+      const chiffres = parseInt(b1.value + b2.value + b3.value, 10);
+      const mult = parseFloat(b4.value);
+      const tolerance = b5.value;
+      const tcr = b6.value;
+
+      const ohms = chiffres * mult;
+
+      document.getElementById('resistance-valeur').textContent = formaterResistance(ohms);
+      afficherTolerance(tolerance, tcr);
+
+      if (!depuisInverse) {
+        document.getElementById('reverse-feedback').textContent = "";
+      }
+    }
+
+    function calculerDepuisValeur() {
+      const valInput = parseFloat(document.getElementById('input-valeur-cible').value);
+      const unite = parseFloat(document.getElementById('select-unite-cible').value);
+      const feedback = document.getElementById('reverse-feedback');
+
+      if (isNaN(valInput) || valInput <= 0) {
+        feedback.textContent = "";
+        return;
+      }
+
+      const ohmsCible = valInput * unite;
+
+      // Plage réalisable sur 6 bandes (0.01 Ω à 999 GΩ)
+      if (ohmsCible < 0.01 || ohmsCible > 999000000000) {
+        feedback.textContent = selonLangue("Valeur hors plage (entre 0,01 Ω et 999 GΩ).", "Value out of range (0.01 Ω to 999 GΩ).");
+        return;
+      }
+
+      const multiplicateurs = [0.01, 0.1, 1, 10, 100, 1000, 10000, 100000, 1000000, 10000000, 100000000, 1000000000];
+      let meilleurMult = 1;
+      let meilleursChiffres = 100;
+
+      for (const m of multiplicateurs) {
+        const candidat = Math.round(ohmsCible / m);
+        if (candidat >= 100 && candidat <= 999) {
+          meilleurMult = m;
+          meilleursChiffres = candidat;
+          break;
+        }
+      }
+
+      // Cas particulier pour les très petites valeurs (< 1 Ω)
+      if (ohmsCible < 1) {
+        meilleurMult = 0.01;
+        meilleursChiffres = Math.min(999, Math.max(1, Math.round(ohmsCible / 0.01)));
+      }
+
+      const strChiffres = String(meilleursChiffres).padStart(3, '0');
+      document.getElementById('select-b1').value = strChiffres[0];
+      document.getElementById('select-b2').value = strChiffres[1];
+      document.getElementById('select-b3').value = strChiffres[2];
+      document.getElementById('select-b4').value = String(meilleurMult);
+
+      const ohmsObtenus = meilleursChiffres * meilleurMult;
+      if (Math.abs(ohmsObtenus - ohmsCible) / ohmsCible > 0.001) {
+        feedback.textContent = selonLangue("Valeur normalisée la plus proche : ", "Nearest available value: ") + formaterResistance(ohmsObtenus);
+      } else {
+        feedback.textContent = selonLangue("Combinaison exacte trouvée : ", "Exact match: ") + formaterResistance(ohmsObtenus);
+      }
+
+      calculerResistance(true);
+    }
+
+    // Initialisation au chargement
+    window.addEventListener('DOMContentLoaded', () => {
+      calculerResistance();
+    });
+
     /* Coordonnées utilisées dans le profil, le formulaire et le pied de page */
     const coordonneesContact = {
       email: "frejusenzo@gmail.com",
@@ -2350,6 +2980,13 @@
       element.dataset.fr = element.textContent.trim();
     }
 
+    const attributsTraduits = [];
+    for (const nom of ["alt", "title", "placeholder", "aria-label", "src"]) {
+      for (const element of document.querySelectorAll(`[data-en-${nom}]`)) {
+        attributsTraduits.push({ element, nom, fr: element.getAttribute(nom), en: element.getAttribute(`data-en-${nom}`) });
+      }
+    }
+
     function afficherPage(deplacerFocus = false) {
       const identifiant = window.location.hash.slice(1);
       const pageActive = pages.find(page => page.id === identifiant) || pages[0];
@@ -2392,7 +3029,13 @@
       }
 
       const enAnglais = langue === "en";
-      navigation.setAttribute("aria-label", enAnglais ? "Main navigation" : "Navigation principale");
+      for (const attribut of attributsTraduits) {
+        attribut.element.setAttribute(attribut.nom, attribut[langue]);
+      }
+      afficherTolerance(document.getElementById("select-b5").value, document.getElementById("select-b6").value);
+      if (document.getElementById("reverse-feedback").textContent) {
+        calculerDepuisValeur();
+      }
       boutonLangue.textContent = enAnglais ? "Français" : "English";
       boutonLangue.lang = enAnglais ? "fr" : "en";
 
@@ -2432,3 +3075,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
