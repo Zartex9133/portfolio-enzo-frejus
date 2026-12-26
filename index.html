@@ -1611,7 +1611,7 @@
       <div class="identite-entete">
         <a class="logo-geii" href="https://www.iut.u-bordeaux.fr/geii/"
            target="_blank" rel="noopener noreferrer">
-          <img src="images/geii.png" alt="Site du département GEII de l’IUT de Bordeaux" data-en-alt="Visit the Electrical Engineering and Industrial Computing department at IUT de Bordeaux">
+          <img src="images/geii.png" onerror="this.onerror=null;this.src='images/geii.jpg';" alt="Site du département GEII de l’IUT de Bordeaux" data-en-alt="Visit the Electrical Engineering and Industrial Computing department at IUT de Bordeaux">
         </a>
         <a class="marque" href="#accueil">Enzo Fréjus</a>
       </div>
@@ -1659,8 +1659,8 @@
         </div>
 
         <div class="monogramme">
-          <img src="images/profil.png"
-               onerror="this.onerror = null; this.src = 'profil.png';"
+          <img src="./images/profil.png"
+               onerror="this.onerror = null; this.src = './images/profil.jpg';"
                alt="Portrait d’Enzo Fréjus" data-en-alt="Portrait of Enzo Fréjus">
         </div>
       </div>
@@ -1723,10 +1723,10 @@
             Département GEII - IUT de Bordeaux (15 Rue de Naudet, 33170 Gradignan).
           </p>
           <div class="conteneur-map">
-            <iframe 
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr" data-en-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sen!2sfr!4v1710000000000!5m2!1sen!2sfr" 
-              allowfullscreen="" 
-              loading="lazy" 
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr" data-en-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2830.435728867389!2d-0.6128069!3d44.7865918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd54d65608da52f1%3A0x63351be8c96be113!2s15%20Rue%20de%20Naudet%2C%2033170%20Gradignan!5e0!3m2!1sen!2sfr!4v1710000000000!5m2!1sen!2sfr"
+              allowfullscreen=""
+              loading="lazy"
               referrerpolicy="no-referrer-when-downgrade"
               title="Carte Google Maps précise du département GEII de l'IUT de Bordeaux à Gradignan" data-en-title="Map of the electrical engineering department at IUT de Bordeaux in Gradignan">
             </iframe>
@@ -1880,7 +1880,7 @@
     <section id="parcours" class="page rubrique conteneur" hidden>
       <div class="parcours-container">
         <h1 data-en="My education">Mon parcours</h1>
-        
+
         <div class="chronologie-visuelle">
           <div class="chronologie-etape">
             <span class="chronologie-date" data-en="2026 – Present">2026 – Aujourd'hui</span>
@@ -2015,7 +2015,7 @@
     <div id="modal-global-projet" class="modal-projet-global" hidden>
       <div class="modal-projet-contenu">
         <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalGlobal()">&times;</button>
-        
+
         <div class="modal-projet-en-tete">
           <span class="modal-projet-icone" aria-hidden="true">
             <svg><use href="#icone-eclair"></use></svg>
@@ -2063,7 +2063,7 @@
           <p style="color: var(--secondaire); margin-bottom: 16px;" data-en="The board compares the temperature sensor voltage with two reference thresholds. The lights show whether the bath water is too cold, at the right temperature or too hot.">
             La carte compare la tension fournie par le capteur de température à deux seuils de référence. Les voyants permettent ainsi de voir si l’eau du bain est trop froide, à la bonne température ou trop chaude.
           </p>
-          <img class="modal-image-illustration" src="images/carteTDB.png" alt="Carte électronique du thermomètre de bain" data-en-alt="Bath thermometer circuit board">
+          <img class="modal-image-illustration" src="images/carteTDB.png" onerror="this.onerror=null;this.src='images/carteTDB.jpg';" alt="Carte électronique du thermomètre de bain" data-en-alt="Bath thermometer circuit board">
         </div>
 
         <!-- Routage ARES -->
@@ -2072,7 +2072,7 @@
           <p style="color: var(--secondaire); margin-bottom: 16px;" data-en="We used ARES to position the components and route the tracks so that the thermometer board would be compact and reliable.">
             Réalisation du routage de la carte imprimée sur ARES pour optimiser le placement des pistes et garantir la compacité et la fiabilité du circuit imprimé du thermomètre.
           </p>
-          <img class="modal-image-illustration" src="images/routage.png" alt="Routage du thermomètre de bain avec ARES" data-en-alt="Bath thermometer PCB layout in ARES">
+          <img class="modal-image-illustration" src="images/routage.png" onerror="this.onerror=null;this.src='images/routage.jpg';" alt="Routage du thermomètre de bain avec ARES" data-en-alt="Bath thermometer PCB layout in ARES">
         </div>
 
         <!-- Cahier des Charges & Déroulement du projet du Thermomètre -->
@@ -2120,7 +2120,7 @@
     <div id="modal-rafale-projet" class="modal-projet-global" hidden>
       <div class="modal-projet-contenu">
         <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalRafale()">&times;</button>
-        
+
         <div class="modal-projet-en-tete">
           <span class="modal-projet-icone" style="background: #0369a1; color: #e0f2fe;" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
@@ -2293,7 +2293,7 @@
       <div class="section-logiciels">
         <h2 data-en="Software and tools">Logiciels et outils maîtrisés</h2>
         <div class="grille-logiciels-individuels">
-          
+
           <article class="carte-logiciel-indiv">
             <div class="logo-logiciel-boite">
               <img src="images/arduino.png" alt="Arduino" onerror="this.onerror=null; this.src='images/geii.png';">
@@ -2476,10 +2476,10 @@
               <!-- Pattes de la résistance -->
               <line x1="20" y1="80" x2="100" y2="80" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
               <line x1="300" y1="80" x2="380" y2="80" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>
-              
+
               <!-- Corps de la résistance (beige typique) -->
               <path d="M100 50 C100 35, 120 35, 130 35 L270 35 C280 35, 300 35, 300 50 L300 110 C300 125, 280 125, 270 125 L130 125 C120 125, 100 125, 100 110 Z" fill="#e2c08d" stroke="#b49363" stroke-width="3"/>
-              
+
               <!-- Reflets brillants sur le corps -->
               <path d="M130 43 L270 43" stroke="#fef0d9" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
 
