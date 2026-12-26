@@ -141,11 +141,57 @@
     .bouton:hover { box-shadow: 0 0 0 3px #73eddb22; }
     .actions-entete { align-items: stretch; gap: 10px; }
 
-    .bouton-linkedin {
+    .bouton-icone {
       display: grid;
       place-items: center;
       width: 48px;
       padding: 0;
+    }
+
+    /* Modale CV */
+    .modal-cv-contenu {
+      background: #142734;
+      color: var(--texte);
+      width: min(920px, 100%);
+      height: min(88vh, 860px);
+      display: flex;
+      flex-direction: column;
+      padding: 28px 32px;
+      border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
+      border: 1px solid var(--ligne);
+      position: relative;
+    }
+
+    .modal-cv-entete {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-right: 36px;
+    }
+
+    .modal-cv-entete h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+
+    .modal-cv-cadre {
+      flex: 1;
+      min-height: 0;
+      border: 1px solid var(--ligne);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #0b151f;
+    }
+
+    .modal-cv-cadre embed {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
     }
 
     /* Accueil */
@@ -1534,6 +1580,7 @@
     @media (max-width: 700px) {
       .pied-grille { grid-template-columns: 1fr; gap: 24px; }
       .pied-page h2 { margin-bottom: 8px; }
+      .modal-cv-contenu { padding: 20px; height: 90vh; }
     }
 
     @media (max-width: 620px) {
@@ -1546,7 +1593,7 @@
       .logo-geii { width: 46px; }
       .actions-entete { gap: 6px; }
       #langue { padding-inline: 10px; }
-      .bouton-linkedin { width: 42px; }
+      .bouton-icone { width: 42px; }
       .profil-projet { grid-template-columns: 1fr; gap: 14px; }
       .profil-etape-titre { flex-direction: column; }
     }
@@ -1567,6 +1614,14 @@
   <!-- Icônes réutilisées dans le portfolio -->
   <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"
        aria-hidden="true" style="position:absolute">
+    <symbol id="icone-cv" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </g>
+    </symbol>
     <symbol id="logo-linkedin" viewBox="0 0 24 24">
       <path fill="currentColor"
         d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.37 4.27 5.46v6.28zM5.32 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zm1.78 13.02H3.54V9H7.1v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/>
@@ -1627,7 +1682,15 @@
 
       <div class="actions-entete">
         <button id="langue" class="bouton secondaire" type="button" lang="en">English</button>
-        <a class="bouton secondaire bouton-linkedin"
+        <button type="button" class="bouton secondaire bouton-icone"
+                onclick="ouvrirModalCV()"
+                aria-label="Voir mon CV — Enzo Fréjus"
+                title="Voir mon CV — Enzo Fréjus"
+                data-en-aria-label="View my resume — Enzo Fréjus"
+                data-en-title="View my resume — Enzo Fréjus">
+          <svg width="22" height="22" aria-hidden="true"><use href="#icone-cv"></use></svg>
+        </button>
+        <a class="bouton secondaire bouton-icone"
            href="https://www.linkedin.com/in/enzo-fréjus-058235452"
            target="_blank" rel="noopener noreferrer"
            aria-label="LinkedIn — Enzo Fréjus" title="LinkedIn — Enzo Fréjus">
@@ -1636,6 +1699,20 @@
       </div>
     </div>
   </header>
+
+  <!-- Modale CV -->
+  <div id="modal-cv" class="modal-projet-global" hidden>
+    <div class="modal-cv-contenu">
+      <button type="button" class="fermer-modal" aria-label="Fermer" data-en-aria-label="Close" onclick="fermerModalCV()">&times;</button>
+      <div class="modal-cv-entete">
+        <h2 data-en="Resume — Enzo Fréjus">CV — Enzo Fréjus</h2>
+        <a class="bouton" href="CV_Enzo_FREJUS_GEII.pdf" download="CV_Enzo_FREJUS_GEII.pdf" data-en="Download PDF">Télécharger le PDF</a>
+      </div>
+      <div class="modal-cv-cadre">
+        <embed src="CV_Enzo_FREJUS_GEII.pdf" type="application/pdf" title="CV d'Enzo Fréjus" data-en-title="Enzo Fréjus's resume">
+      </div>
+    </div>
+  </div>
 
   <main>
     <!-- 1. ACCUEIL -->
@@ -2777,6 +2854,15 @@
   </footer>
 
   <script>
+    /* Fonctions pour la modale CV */
+    function ouvrirModalCV() {
+      document.getElementById('modal-cv').hidden = false;
+    }
+
+    function fermerModalCV() {
+      document.getElementById('modal-cv').hidden = true;
+    }
+
     /* Fonctions pour la modale globale du projet Thermomètre */
     function ouvrirModalGlobal() {
       document.getElementById('modal-global-projet').hidden = false;
